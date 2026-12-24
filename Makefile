@@ -12,3 +12,5 @@ FR3ModMenu_FRAMEWORKS := UIKit Foundation QuartzCore
 FR3ModMenu_LDFLAGS := -Wl,-undefined,dynamic_lookup
 
 include $(THEOS_MAKE_PATH)/tweak.mk
+
+# CI runner migration: Ubuntu hosted runner.
