@@ -16,3 +16,5 @@ include $(THEOS_MAKE_PATH)/tweak.mk
 # CI runner migration: Ubuntu hosted runner.
 
 # Rebuild after Objective-C runtime import fix.
+
+# Rebuild with required tweak filter plist.
