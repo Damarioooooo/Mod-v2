@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths: [ 'Makefile', '*.xm', '*.mm', '*.h', '.github/workflows/build.yml' ]
+    paths: [ 'Makefile', '*.xm', '*.mm', '*.h', '*.plist', '.github/workflows/build.yml' ]
 jobs:
   build:
     runs-on: ubuntu-24.04
