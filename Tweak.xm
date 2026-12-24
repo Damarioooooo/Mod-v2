@@ -1,4 +1,5 @@
 #import <UIKit/UIKit.h>
+#import <objc/runtime.h>
 #import "control_api.h"
 @interface FR3Overlay : NSObject
 @property(nonatomic,strong) UIWindow *window;
