@@ -1,0 +1,25 @@
+name: Build FR3 iOS tweak
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'Makefile', '*.xm', '*.mm', '*.h', '.github/workflows/build.yml' ]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        uses: Randomblock1/theos-action@v1
+      - name: Build rootless package
+        run: make package FINALPACKAGE=1
+      - name: Collect outputs
+        run: |
+          mkdir -p output
+          find . -type f \( -name '*.dylib' -o -name '*.deb' \) -exec cp {} output/ \;
+          test -n "$(find output -type f -name '*.dylib' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FR3ModMenu-rootless-arm64
+          path: output/*
+          if-no-files-found: error
